@@ -1,0 +1,81 @@
+[
+  {
+    "timestamp_unix_seconds": "1796589786.337029",
+    "captured_length_bytes": 71,
+    "wire_length_bytes": 71,
+    "packet_bytes_base64": "AgAAAAACAgAAAAABCABFAAA5AAEAAEAR9pTAAAIKwAACFDA7ADUAJXunAAABAAABAAAAAAAAB2V4YW1wbGUDY29tAAABAAE=",
+    "layers": [
+      {
+        "name": "Ether",
+        "fields": {
+          "dst": "02:00:00:00:00:02",
+          "src": "02:00:00:00:00:01",
+          "type": 2048
+        }
+      },
+      {
+        "name": "IP",
+        "fields": {
+          "version": 4,
+          "ihl": 5,
+          "tos": 0,
+          "len": 57,
+          "id": 1,
+          "flags": 0,
+          "frag": 0,
+          "ttl": 64,
+          "proto": 17,
+          "chksum": 63124,
+          "src": "192.0.2.10",
+          "dst": "192.0.2.20",
+          "options": []
+        }
+      },
+      {
+        "name": "UDP",
+        "fields": {
+          "sport": 12347,
+          "dport": 53,
+          "len": 37,
+          "chksum": 31655
+        }
+      },
+      {
+        "name": "DNS",
+        "fields": {
+          "id": 0,
+          "qr": 0,
+          "opcode": 0,
+          "aa": 0,
+          "tc": 0,
+          "rd": 1,
+          "ra": 0,
+          "z": 0,
+          "ad": 0,
+          "cd": 0,
+          "rcode": 0,
+          "qdcount": 1,
+          "ancount": 0,
+          "nscount": 0,
+          "arcount": 0,
+          "qd": [
+            {
+              "name": "DNSQR",
+              "fields": {
+                "qname": {
+                  "base64": "ZXhhbXBsZS5jb20u"
+                },
+                "qtype": 1,
+                "unicastresponse": 0,
+                "qclass": 1
+              }
+            }
+          ],
+          "an": [],
+          "ns": [],
+          "ar": []
+        }
+      }
+    ]
+  }
+]
