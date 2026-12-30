@@ -22,9 +22,10 @@ def main():
     )
     parser.add_argument("--filter", help="Capture filter, for example: icmp")
     parser.add_argument("--count", type=int, default=0, help="Stop after this many packets(0=no limit)")
+    parser.add_argument("--duration", type=int, default=30, help="Stop after this many seconds")
     args = parser.parse_args()
 
-    print("Listening for packets for up to 30 seconds...", file=sys.stderr)
+    print(f"Listening for packets for up to {args.duration} seconds...", file=sys.stderr)
 
     try:
         capture = PacketCapture(
@@ -38,7 +39,7 @@ def main():
 
     capture.start()
     try:
-        capture.wait(timeout=30)
+        capture.wait(timeout=args.duration)
     except KeyboardInterrupt:
         print("Stopping...", file=sys.stderr)
     except Scapy_Exception as error:
