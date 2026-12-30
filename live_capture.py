@@ -4,6 +4,7 @@ import sys
 import time
 
 from scapy.all import conf, AsyncSniffer
+from scapy.error import Scapy_Exception
 
 from read_capture import encode_field, packet_to_record
 
@@ -24,18 +25,24 @@ def main():
     args = parser.parse_args()
 
     print("Listening for packets for up to 30 seconds...", file=sys.stderr)
-    capture = PacketCapture(
-        args.interface_index,
-        show_packet,
-        capture_filter=args.filter,
-        count=args.count,
-    )
+
+    try:
+        capture = PacketCapture(
+            args.interface_index,
+            show_packet,
+            capture_filter=args.filter,
+            count=args.count,
+        )
+    except ValueError as error:
+        sys.exit(f"Error: {error}")
 
     capture.start()
     try:
         capture.wait(timeout=30)
     except KeyboardInterrupt:
         print("Stopping...", file=sys.stderr)
+    except Scapy_Exception as error:
+        sys.exit(f"Error: {error}")
     finally:
         capture.stop()
         print(f"Packets captured: {capture.packet_count}", file=sys.stderr)
