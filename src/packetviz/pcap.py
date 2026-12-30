@@ -1,10 +1,9 @@
-import argparse
 import base64
-import json
 
 from scapy.all import PcapReader
 from scapy.fields import FlagValue
 from scapy.packet import Packet
+
 
 def encode_field(value):
     if isinstance(value, bytes):
@@ -14,13 +13,13 @@ def encode_field(value):
         return int(value)
 
     if isinstance(value, Packet):
-        return{
+        return {
             "name": type(value).__name__,
             "fields": value.fields,
         }
 
-    
     raise TypeError(f"Cannot encode {type(value).__name__} as JSON")
+
 
 def packet_to_record(packet):
     layers = []
@@ -33,34 +32,20 @@ def packet_to_record(packet):
 
     captured_bytes = packet.original
 
+    # Scapy only sets wirelen when reading a PCAP, not on live packets.
+    wire_length = packet.wirelen
+    if wire_length is None:
+        wire_length = len(captured_bytes)
+
     return {
         "timestamp_unix_seconds": str(packet.time),
         "captured_length_bytes": len(captured_bytes),
-        "wire_length_bytes": packet.wirelen,
+        "wire_length_bytes": wire_length,
         "packet_bytes_base64": base64.b64encode(captured_bytes).decode("ascii"),
         "layers": layers,
     }
 
-def main():
-    parser = argparse.ArgumentParser(description="Read a PCAP file and output JSON")
-    parser.add_argument("pcap_path", help="Path to the PCAP file to read")
-    parser.add_argument("--output", help="Save JSON to this file")
-    args = parser.parse_args()
 
-    records = []
-
-    with PcapReader(args.pcap_path) as capture:
-        for packet in capture:
-            records.append(packet_to_record(packet))
-
-    output= json.dumps(records, indent=2, default= encode_field)
-
-    if args.output is None:
-        print(output)
-    else:
-        with open(args.output, "w", encoding="utf-8") as output_file:
-            output_file.write(output + "\n")
-        
-
-if __name__ == "__main__":
-    main()
+def read_records(pcap_path):
+    with PcapReader(pcap_path) as capture:
+        return [packet_to_record(packet) for packet in capture]
