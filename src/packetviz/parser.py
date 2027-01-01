@@ -7,6 +7,8 @@ def summarize_packet(packet):
         "destination_ip": None,
         "protocol": "Other",
         "length": len(packet.original),
+        "source_port": None,
+        "destination_port": None,
     }
 
     if IP in packet:
@@ -15,8 +17,12 @@ def summarize_packet(packet):
 
     if TCP in packet:
         summary["protocol"] = "TCP"
+        summary["source_port"]= packet[TCP].sport
+        summary["destination_port"]=packet[TCP].dport
     elif UDP in packet:
         summary["protocol"] = "UDP"
+        summary["source_port"] = packet[UDP].sport 
+        summary["destination_port"]=packet[UDP].dport
     elif ICMP in packet:
         summary["protocol"] = "ICMP"
 
